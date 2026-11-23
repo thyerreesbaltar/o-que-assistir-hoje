@@ -23,7 +23,7 @@ services:
         - spring-net
   db:
     image: postgres:18
-    container_name: postgres-java-study-gerador-frases-aleatorias
+    container_name: postgres-java-study-o-que-assistir-hoje
     restart: always
     environment:
       - POSTGRES_USER=${DB_USER}
