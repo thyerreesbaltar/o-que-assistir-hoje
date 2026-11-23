@@ -1,0 +1,9 @@
+FROM eclipse-temurin:17-jdk-jammy
+
+# Instala utilitários básicos e Maven
+RUN apt-get update && apt-get install -y maven git curl && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+# Mantém o container ativo para o VS Code se conectar
+CMD ["sleep", "infinity"]
