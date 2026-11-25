@@ -94,12 +94,12 @@ Cada missão adiciona **um conceito novo**. Não avance sem a anterior estar fun
 
 > Conceitos: o que você já sabe + `@GeneratedValue` + `@Enumerated` + Flyway
 
-- [ ] Criar o projeto no Spring Initializr com a mesma estrutura de pacotes que você já usa.
-- [ ] Configurar Docker Compose com PostgreSQL (aproveite o seu, **já corrigido**).
-- [ ] Criar a entidade `Filme` com ID gerado automaticamente pelo banco.
-- [ ] Mapear `genero` como enum salvo como **texto** no banco (não como número — pesquise por quê).
-- [ ] Criar a migration `V1__cria_tabela_filmes.sql` e `V2__insere_filmes_iniciais.sql` com pelo menos 10 filmes.
-- [ ] Trocar `ddl-auto=update` por `ddl-auto=validate`. (Quem manda no schema agora é o Flyway.)
+- [X] Criar o projeto no Spring Initializr com a mesma estrutura de pacotes que você já usa.
+- [X] Configurar Docker Compose com PostgreSQL (aproveite o seu, **já corrigido**).
+- [X] Criar a entidade `Filme` com ID gerado automaticamente pelo banco.
+- [X] Mapear `genero` como enum salvo como **texto** no banco (não como número — pesquise por quê).
+- [x] Criar a migration `V1__cria_tabela_filmes.sql` e `V2__insere_filmes_iniciais.sql` com pelo menos 10 filmes.
+- [x] Trocar `ddl-auto=update` por `ddl-auto=validate`. (Quem manda no schema agora é o Flyway.)
 
 **Endpoint:**
 
