@@ -115,13 +115,13 @@ Cada missão adiciona **um conceito novo**. Não avance sem a anterior estar fun
 
 > Conceitos: `@RequestParam`, derived queries, `Optional`, `ResponseEntity`
 
-- [ ] O sorteio deve aceitar filtros **opcionais**:
+- [X] O sorteio deve aceitar filtros **opcionais**:
   - `GET /filmes/sorteio?genero=TERROR`
   - `GET /filmes/sorteio?duracaoMaxima=120`
   - `GET /filmes/sorteio?genero=COMEDIA&duracaoMaxima=100`
-- [ ] Se nenhum filme atender ao filtro → **404 Not Found** (nunca 500!).
-- [ ] Criar `GET /filmes/{id}` → 200 com o filme ou 404.
-- [ ] Criar `GET /filmes?genero=DRAMA` → lista filtrada usando **derived query** (método do repository sem `@Query`, ex.: `findByGenero`).
+- [X] Se nenhum filme atender ao filtro → **404 Not Found** (nunca 500!).
+- [X] Criar `GET /filmes/{id}` → 200 com o filme ou 404.
+- [X] Criar `GET /filmes?genero=DRAMA` → lista filtrada usando **derived query** (método do repository sem `@Query`, ex.: `findByGenero`).
 
 ✅ **Critério de aceite:**
 
@@ -132,7 +132,7 @@ GET /filmes/sorteio?genero=TERROR&duracaoMaxima=10
 
 > [!NOTE]
 > Pergunta para refletir: é melhor ter um único método no repository com todos os filtros ou vários métodos? Anote sua resposta e o motivo — vamos discutir.
-
+  Resposta: No caso acima é melhor ter vários métodos no repository, fazendo a consulta personalizada para cada caso facilitando no momento da manutenção e alterações se necesário.
 ---
 
 ### 🟠 Missão 3 — CRUD com validação
