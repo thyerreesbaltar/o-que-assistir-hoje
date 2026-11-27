@@ -1,0 +1,26 @@
+package com.thyerre.estudo.o_que_assistir_hoje.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import com.thyerre.estudo.o_que_assistir_hoje.model.Filme;
+import com.thyerre.estudo.o_que_assistir_hoje.model.Genero;
+
+
+public interface FilmeRepository extends JpaRepository<Filme, Long> {
+
+    List<Filme> findByGenero(Genero genero);
+    @Query("SELECT f FROM Filme f ORDER BY function('RANDOM') LIMIT 1")
+    Filme buscarTodosFilmes();
+
+    @Query("SELECT f FROM Filme f  WHERE f.genero = :genero ORDER BY function('RANDOM') LIMIT 1")
+    Filme buscarFilmesSorteadoPorGenero(Genero genero);
+
+    @Query("SELECT f FROM Filme f WHERE f.duracaoMinutos  <= :duracaoMinutos ORDER BY function('RANDOM') LIMIT 1")
+    Filme buscarFilmesSorteadoPorDuracao(Integer duracaoMinutos);
+
+    @Query("SELECT f FROM Filme f WHERE f.genero = :genero AND f.duracaoMinutos  <= :duracaoMinutos ORDER BY function('RANDOM') LIMIT 1")
+    Filme buscarFilmesSorteadoPorGeneroEDuracao(Genero genero, Integer duracaoMinutos);
+}
