@@ -153,8 +153,8 @@ Regras de validação:
 - `duracaoMinutos`: positivo
 - `poster`: deve ser uma URL válida (opcional)
 
-- [ ] Criar **DTOs separados**: `CadastroFilmeDto` (entrada) e `FilmeDto` (saída). Por que não usar o mesmo? Pesquise sobre *mass assignment*.
-- [ ] Mover a conversão Entidade ↔ DTO para um lugar só (ex.: método estático `FilmeDto.from(filme)` ou construtor na entidade).
+- [X] Criar **DTOs separados**: `CadastroFilmeDto` (entrada) e `FilmeDto` (saída). Por que não usar o mesmo? Pesquise sobre *mass assignment*.
+- [X] Mover a conversão Entidade ↔ DTO para um lugar só (ex.: método estático `FilmeDto.from(filme)` ou construtor na entidade).
 
 ✅ **Critério de aceite:**
 
@@ -187,12 +187,12 @@ Hoje cada erro sai com um formato diferente. Padronize **todas** as respostas de
 }
 ```
 
-- [ ] Criar `FilmeNaoEncontradoException` e lançá-la no service.
-- [ ] Criar uma classe `@RestControllerAdvice` que trate:
+- [X] Criar `FilmeNaoEncontradoException` e lançá-la no service.
+- [X] Criar uma classe `@RestControllerAdvice` que trate:
   - `FilmeNaoEncontradoException` → 404
   - `MethodArgumentNotValidException` → 400 com a lista de campos
   - Enum inválido (`?genero=BANANA`) → 400 com mensagem amigável
-- [ ] Remover qualquer `if (x == null)` / `try/catch` de controller. O controller deve ficar **magro**.
+- [X] Remover qualquer `if (x == null)` / `try/catch` de controller. O controller deve ficar **magro**.
 
 ---
 
