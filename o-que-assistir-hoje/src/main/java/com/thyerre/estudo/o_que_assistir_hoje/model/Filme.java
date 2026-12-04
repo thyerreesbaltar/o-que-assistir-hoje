@@ -1,5 +1,7 @@
 package com.thyerre.estudo.o_que_assistir_hoje.model;
 
+import com.thyerre.estudo.o_que_assistir_hoje.dto.CadastroFilmeDTO;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -22,6 +24,25 @@ public class Filme {
     private String sinopse;
     private String poster;
     
+    public Filme(){}
+
+    public Filme(String titulo, Integer anoLancamento, Genero genero, Integer duracaoMinutos, String sinopse,String poster) {
+        this.titulo = titulo;
+        this.anoLancamento = anoLancamento;
+        this.genero = genero;
+        this.duracaoMinutos = duracaoMinutos;
+        this.sinopse = sinopse;
+        this.poster = poster;
+    }
+    
+    public void alterarFilme(CadastroFilmeDTO alteraFilme){
+        this.titulo = alteraFilme.titulo();
+        this.anoLancamento = alteraFilme.anoLancamento();
+        this.genero = alteraFilme.genero();
+        this.duracaoMinutos = alteraFilme.duracaoMinutos();
+        this.sinopse = alteraFilme.sinopse();
+        this.poster = alteraFilme.poster();
+    }
     public Long getId() {
         return id;
     }
@@ -43,4 +64,28 @@ public class Filme {
     public String getPoster() {
         return poster;
     } 
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public void setAnoLancamento(Integer anoLancamento) {
+        this.anoLancamento = anoLancamento;
+    }
+
+    public void setGenero(Genero genero) {
+        this.genero = genero;
+    }
+
+    public void setDuracaoMinutos(Integer duracaoMinutos) {
+        this.duracaoMinutos = duracaoMinutos;
+    }
+
+    public void setSinopse(String sinopse) {
+        this.sinopse = sinopse;
+    }
+
+    public void setPoster(String poster) {
+        this.poster = poster;
+    }
 }
