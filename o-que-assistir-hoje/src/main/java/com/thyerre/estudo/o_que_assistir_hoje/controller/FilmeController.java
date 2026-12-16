@@ -4,7 +4,6 @@ import java.net.URI;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,6 +17,8 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.thyerre.estudo.o_que_assistir_hoje.dto.CadastroFilmeDTO;
 import com.thyerre.estudo.o_que_assistir_hoje.dto.FilmeDTO;
+import com.thyerre.estudo.o_que_assistir_hoje.dto.RankingFilmeDTO;
+import com.thyerre.estudo.o_que_assistir_hoje.model.Filme;
 import com.thyerre.estudo.o_que_assistir_hoje.service.FilmeService;
 
 import jakarta.validation.Valid;
@@ -38,7 +39,7 @@ public class FilmeController {
     }
 
     @GetMapping("")
-    public List<FilmeDTO> getMethodName(@RequestParam String genero) {
+    public List<FilmeDTO> getFilmePorGenero(@RequestParam String genero) {
         return filmeService.pegarFilmePorGenero(genero);
     }
     
@@ -48,29 +49,35 @@ public class FilmeController {
         return filmeService.pegarFilmeSorteado(genero, duracaoMaxima);
     }
     
+    @GetMapping("/top")
+    public ResponseEntity<List<RankingFilmeDTO>> getTopFilmesAvaliacoes(@RequestParam(defaultValue = "5") Integer limite) {
+        List<RankingFilmeDTO> ranking =  filmeService.pegarTopFilmes(limite);
+        return ResponseEntity.ok().body(ranking);
+    }
 
     @PostMapping
-    @Transactional
-    public ResponseEntity<String> postFilme(@RequestBody @Valid  CadastroFilmeDTO filme) {
-        Long id = filmeService.cadastrarFilme(filme);
+    public ResponseEntity<FilmeDTO> postFilme(@RequestBody @Valid  CadastroFilmeDTO filme) {
+        Filme filmeCadastrado = filmeService.cadastrarFilme(filme);
+        FilmeDTO filmeDto = FilmeDTO.from(filmeCadastrado);
         URI uri = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(id)
+                    .buildAndExpand(filmeCadastrado.getId())
                     .toUri();
-        return ResponseEntity.created(uri).body("Filme cadastrado com sucesso!");
+        return ResponseEntity.created(uri).body(filmeDto);
     }
     
     @PutMapping("/{id}")
-    @Transactional
-    public ResponseEntity<String> putFilme(@PathVariable Long id, @RequestBody @Valid CadastroFilmeDTO cadastroFilmeDTO) {
-        filmeService.alterarFilme(id, cadastroFilmeDTO);
-        return ResponseEntity.ok().body("Alteração salva com sucesso!");
+    public ResponseEntity<FilmeDTO> putFilme(@PathVariable Long id, @RequestBody @Valid CadastroFilmeDTO cadastroFilmeDTO) {
+        FilmeDTO filmeAtualizado = filmeService.alterarFilme(id, cadastroFilmeDTO);
+        return ResponseEntity.ok().body(filmeAtualizado);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteFilme(@PathVariable @Valid Long id) {
+    public ResponseEntity<Void> deleteFilme(@PathVariable Long id) {
         filmeService.deletarFilme(id);
         return ResponseEntity.noContent().build();
     }
+
+
 }
