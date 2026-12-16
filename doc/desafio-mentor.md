@@ -206,13 +206,13 @@ Hoje cada erro sai com um formato diferente. Padronize **todas** as respostas de
 | `GET` | `/filmes/{id}/avaliacoes` | Lista as avaliações do filme |
 | `GET` | `/filmes/top?limite=5` | Ranking dos filmes com **maior média** de notas |
 
-- [ ] `dataCriacao` deve ser preenchida automaticamente (não vem do cliente).
-- [ ] O ranking deve vir de uma **única** query JPQL usando `AVG` e `GROUP BY`, retornando um DTO como:
+- [X] `dataCriacao` deve ser preenchida automaticamente (não vem do cliente).
+- [X] O ranking deve vir de uma **única** query JPQL usando `AVG` e `GROUP BY`, retornando um DTO como:
   ```json
   { "titulo": "Interestelar", "media": 4.7, "totalAvaliacoes": 12 }
   ```
-- [ ] Ative `spring.jpa.show-sql=true` e observe quantas queries são executadas ao listar filmes com avaliações. Pesquise sobre **N+1** e `JOIN FETCH`.
-- [ ] Migration `V3__cria_tabela_avaliacoes.sql`.
+- [X] Ative `spring.jpa.show-sql=true` e observe quantas queries são executadas ao listar filmes com avaliações. Pesquise sobre **N+1** e `JOIN FETCH`.
+- [X] Migration `V3__cria_tabela_avaliacoes.sql`.
 
 > [!WARNING]
 > Cuidado ao retornar a entidade `Filme` diretamente com a lista de avaliações: você pode cair em **recursão infinita no JSON** ou `LazyInitializationException`. Mais um motivo para usar DTOs.
@@ -223,15 +223,15 @@ Hoje cada erro sai com um formato diferente. Padronize **todas** as respostas de
 
 > Conceitos: testes unitários com Mockito, testes de controller com MockMvc
 
-- [ ] **Testes unitários do `FilmeService`** (JUnit 5 + Mockito, sem subir o Spring):
+- [X] **Testes unitários do `FilmeService`** (JUnit 5 + Mockito, sem subir o Spring):
   - sorteio retorna o filme quando o repository encontra
   - sorteio lança `FilmeNaoEncontradoException` quando o repository retorna vazio
   - cadastro salva e retorna o DTO correto
-- [ ] **Testes do controller** com `@WebMvcTest` + `MockMvc`:
+- [X] **Testes do controller** com `@WebMvcTest` + `MockMvc`:
   - `GET /filmes/{id}` inexistente → 404 com o JSON de erro padronizado
   - `POST /filmes` inválido → 400
   - `POST /filmes` válido → 201 com header `Location`
-- [ ] Use o padrão **Given / When / Then** (ou Arrange / Act / Assert) e nomes descritivos:
+- [X] Use o padrão **Given / When / Then** (ou Arrange / Act / Assert) e nomes descritivos:
   `deveRetornar404QuandoFilmeNaoExistir()`
 
 ✅ **Critério de aceite:** `./mvnw test` passa **sem o banco de dados estar rodando**.
