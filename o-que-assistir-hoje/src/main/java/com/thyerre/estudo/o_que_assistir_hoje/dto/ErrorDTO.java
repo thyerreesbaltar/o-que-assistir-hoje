@@ -9,9 +9,13 @@ import org.springframework.http.HttpStatus;
 public record ErrorDTO(
     HttpStatus status,
     String erro,
-    List<DetalheErroDTO> detalhe,
+    List<DetalheErroDTO> detalhes,
     LocalDateTime timeStamp 
 ) {
+    public static ErrorDTO from(HttpStatus status, String erro, List<DetalheErroDTO> detalhes){
+        LocalDateTime dateTime = LocalDateTime.now();
+        return new ErrorDTO(status, erro, detalhes, dateTime);
+    }
     public ErrorDTO setDetalhe(DetalheErroDTO detalhe){
         return new ErrorDTO(this.status, this.erro, Arrays.asList(detalhe), this.timeStamp);
     }
