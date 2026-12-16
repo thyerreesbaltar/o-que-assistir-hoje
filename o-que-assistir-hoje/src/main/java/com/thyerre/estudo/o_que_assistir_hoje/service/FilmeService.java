@@ -1,18 +1,18 @@
 package com.thyerre.estudo.o_que_assistir_hoje.service;
 
-import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.thyerre.estudo.o_que_assistir_hoje.dto.CadastroFilmeDTO;
 import com.thyerre.estudo.o_que_assistir_hoje.dto.DetalheErroDTO;
 import com.thyerre.estudo.o_que_assistir_hoje.dto.FilmeDTO;
-import com.thyerre.estudo.o_que_assistir_hoje.exception.FilmesNaoEncontradosException;
+import com.thyerre.estudo.o_que_assistir_hoje.dto.RankingFilmeDTO;
+import com.thyerre.estudo.o_que_assistir_hoje.exception.RecursoNaoEncontradosException;
 import com.thyerre.estudo.o_que_assistir_hoje.model.Filme;
 import com.thyerre.estudo.o_que_assistir_hoje.model.Genero;
 import com.thyerre.estudo.o_que_assistir_hoje.repository.FilmeRepository;
@@ -21,9 +21,9 @@ import com.thyerre.estudo.o_que_assistir_hoje.repository.FilmeRepository;
 public class FilmeService {
     private final FilmeRepository filmeRepository;
 
-    private final List<DetalheErroDTO> detalheFilmeNãoEncontrado = Arrays.asList(new DetalheErroDTO(null, "Filme pesquisado não foi encontrado."));
-    private final LocalDateTime dateTime = LocalDateTime.now();
-   
+    private final List<DetalheErroDTO> detalheFilmeNãoEncontrado = DetalheErroDTO.obterListaDetalhes(null,
+            "Filme pesquisado não foi encontrado.");
+
     public FilmeService(FilmeRepository FilmeRepository) {
         this.filmeRepository = FilmeRepository;
     }
@@ -35,11 +35,10 @@ public class FilmeService {
             return FilmeDTO.from(filme.get());
         }
 
-        throw new FilmesNaoEncontradosException(
+        throw new RecursoNaoEncontradosException(
                 detalheFilmeNãoEncontrado,
                 "Não encontrado",
-                HttpStatus.NOT_FOUND,
-                dateTime);
+                HttpStatus.NOT_FOUND);
     }
 
     public List<FilmeDTO> pegarFilmePorGenero(String genero) {
@@ -47,14 +46,14 @@ public class FilmeService {
 
         List<Filme> filmes = filmeRepository.findByGenero(gen);
         if (!filmes.isEmpty()) {
-            List<FilmeDTO> filmesDTO = filmes.stream().map(f -> FilmeDTO.from(f)).collect(Collectors.toList());
+            List<FilmeDTO> filmesDTO = filmes.stream().map(FilmeDTO::from).collect(Collectors.toList());
             return filmesDTO;
         }
-        throw new FilmesNaoEncontradosException(
+
+        throw new RecursoNaoEncontradosException(
                 detalheFilmeNãoEncontrado,
                 "Não encontrado",
-                HttpStatus.NOT_FOUND,
-                dateTime);
+                HttpStatus.NOT_FOUND);
     }
 
     public FilmeDTO pegarFilmeSorteado(String genero, Integer duracaoMaxima) {
@@ -81,11 +80,24 @@ public class FilmeService {
 
         }
 
-        return FilmeDTO.from(filme);
+        if (filme != null) {
+            return FilmeDTO.from(filme);
+        }
+
+        throw new RecursoNaoEncontradosException(
+                detalheFilmeNãoEncontrado,
+                "Não encontrado",
+                HttpStatus.NOT_FOUND);
 
     }
 
-    public Long cadastrarFilme(CadastroFilmeDTO filmeCadastrar) {
+    public List<RankingFilmeDTO> pegarTopFilmes(Integer quantidadeLimite) {
+        List<RankingFilmeDTO> ranking = filmeRepository.buscarTopFilmeAvaliados(quantidadeLimite);
+        return ranking;
+    }
+
+    @Transactional
+    public Filme cadastrarFilme(CadastroFilmeDTO filmeCadastrar) {
         Filme filme = new Filme(
                 filmeCadastrar.titulo(),
                 filmeCadastrar.anoLancamento(),
@@ -95,26 +107,35 @@ public class FilmeService {
                 filmeCadastrar.poster());
 
         Filme filmeCadastrado = filmeRepository.save(filme);
-        return filmeCadastrado.getId();
+        return filmeCadastrado;
     }
 
-    public void alterarFilme(Long id, CadastroFilmeDTO cadastroFilmeDTO) {
-        Filme filme = filmeRepository.buscarFilmePorId(id);
+    @Transactional
+    public FilmeDTO alterarFilme(Long id, CadastroFilmeDTO cadastroFilmeDTO) {
+        if (filmeRepository.existsById(id)) {
 
-        filme.alterarFilme(cadastroFilmeDTO);
+            Filme filme = filmeRepository.buscarFilmePorId(id);
 
-        filmeRepository.save(filme);
+            filme.alterarFilme(cadastroFilmeDTO);
+
+            return FilmeDTO.from(filmeRepository.save(filme));
+        }
+        
+        throw new RecursoNaoEncontradosException(
+                detalheFilmeNãoEncontrado,
+                "Não encontrado",
+                HttpStatus.NOT_FOUND);
 
     }
 
     public void deletarFilme(Long id) {
         Integer quantidadeFilmeDeletado = filmeRepository.deletarFilme(id);
+
         if (quantidadeFilmeDeletado == 0) {
-            throw new FilmesNaoEncontradosException(
+            throw new RecursoNaoEncontradosException(
                     detalheFilmeNãoEncontrado,
                     "Não encontrado",
-                    HttpStatus.NOT_FOUND,
-                    dateTime);
+                    HttpStatus.NOT_FOUND);
         }
     }
 

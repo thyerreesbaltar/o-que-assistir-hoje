@@ -1,13 +1,17 @@
 package com.thyerre.estudo.o_que_assistir_hoje.model;
 
+import java.util.Set;
+
 import com.thyerre.estudo.o_que_assistir_hoje.dto.CadastroFilmeDTO;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Filme {
@@ -23,6 +27,9 @@ public class Filme {
     private Integer duracaoMinutos;
     private String sinopse;
     private String poster;
+
+    @OneToMany(mappedBy="filme", fetch = FetchType.LAZY)
+    private  Set<Avaliacao> avaliacao;
     
     public Filme(){}
 

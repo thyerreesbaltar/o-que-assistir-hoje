@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.thyerre.estudo.o_que_assistir_hoje.dto.RankingFilmeDTO;
 import com.thyerre.estudo.o_que_assistir_hoje.model.Filme;
 import com.thyerre.estudo.o_que_assistir_hoje.model.Genero;
 
@@ -27,6 +28,9 @@ public interface FilmeRepository extends JpaRepository<Filme, Long> {
 
     @Query("SELECT f FROM Filme f WHERE f.genero = :genero AND f.duracaoMinutos  <= :duracaoMinutos ORDER BY function('RANDOM') LIMIT 1")
     Filme buscarFilmesSorteadoPorGeneroEDuracao(Genero genero, Integer duracaoMinutos);
+
+    @Query("SELECT f.titulo, AVG(a.nota), COUNT(a.id) FROM Filme f JOIN f.avaliacao a GROUP BY f.id, f.titulo ORDER BY AVG(a.nota) DESC LIMIT :quantidadeLimite")
+    List<RankingFilmeDTO> buscarTopFilmeAvaliados(Integer quantidadeLimite);
 
     @Modifying
     @Transactional
