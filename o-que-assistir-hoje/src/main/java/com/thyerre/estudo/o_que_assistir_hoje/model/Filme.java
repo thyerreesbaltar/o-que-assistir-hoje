@@ -29,7 +29,7 @@ public class Filme {
     private String poster;
 
     @OneToMany(mappedBy="filme", fetch = FetchType.LAZY)
-    private  Set<Avaliacao> avaliacao;
+    private  Set<Avaliacao> avaliacoes;
     
     public Filme(){}
 
