@@ -29,7 +29,7 @@ public interface FilmeRepository extends JpaRepository<Filme, Long> {
     @Query("SELECT f FROM Filme f WHERE f.genero = :genero AND f.duracaoMinutos  <= :duracaoMinutos ORDER BY function('RANDOM') LIMIT 1")
     Filme buscarFilmesSorteadoPorGeneroEDuracao(Genero genero, Integer duracaoMinutos);
 
-    @Query("SELECT f.titulo, AVG(a.nota), COUNT(a.id) FROM Filme f JOIN f.avaliacao a GROUP BY f.id, f.titulo ORDER BY AVG(a.nota) DESC LIMIT :quantidadeLimite")
+    @Query("SELECT f.titulo, AVG(a.nota), COUNT(a.id) FROM Filme f JOIN f.avaliacoes a GROUP BY f.id, f.titulo ORDER BY AVG(a.nota) DESC LIMIT :quantidadeLimite")
     List<RankingFilmeDTO> buscarTopFilmeAvaliados(Integer quantidadeLimite);
 
     @Modifying
